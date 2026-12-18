@@ -135,7 +135,7 @@ class TestPublicProfileRenderer(unittest.TestCase):
         self.assertEqual(rendered.count("| Completed |"), 3)
         self.assertIn(
             "| Certificate in Cyber Security Practices | Think Employment "
-            "| 3 | Completed | 31 August 2026 (estimated) |",
+            "| 3 | Completed | 31 August 2026 |",
             rendered,
         )
 
@@ -147,9 +147,9 @@ class TestPublicProfileRenderer(unittest.TestCase):
             "completed a Level 3 Certificate",
             portfolio.build_qualification_summary(self.profile),
         )
-        item["completion_date_estimated"] = False
+        item["completion_date_estimated"] = True
         self.assertIn(
-            "| 3 | Completed | 31 August 2026 |",
+            "| 3 | Completed | 31 August 2026 (estimated) |",
             portfolio.build_qualifications_table(self.profile),
         )
         item["completion_date"] = "invalid"
