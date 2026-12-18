@@ -6,9 +6,10 @@ security-focused hardware tooling. I learn most effectively by building and
 testing real systems, investigating what goes wrong, and documenting how I
 improved them.
 
-I am currently completing a Level 3 Certificate in Cyber Security Practices
-while building evidence across networking, Linux, web security, Python,
-security automation, embedded systems, USB HID, Android, Git, and GitHub. I am
+I completed the Level 3 Certificate in Cyber Security Practices course with
+Think Employment in August 2026 and continue building evidence across networking,
+Linux, web security, Python, security automation, embedded systems, USB HID,
+Android, Git, and GitHub. I am
 working towards junior opportunities where I can keep developing in defensive
 security, security engineering, SOC or technical support work, embedded
 security, and security tooling.
@@ -17,13 +18,13 @@ security, and security tooling.
 
 <!-- PROFILE-SNAPSHOT:START -->
 - **Portfolio owner:** Aleck Dragonetti
-- **Qualifications:** Two completed NCFE Level 2 qualifications in cyber security principles and coding; currently completing a Level 3 Certificate in Cyber Security Practices with Think Employment.
+- **Qualifications:** Two completed NCFE Level 2 qualifications in cyber security principles and coding; completed a Level 3 Certificate in Cyber Security Practices with Think Employment.
 
-| Qualification | Awarding body / provider | Level | Status | Awarded |
+| Qualification | Awarding body / provider | Level | Status | Awarded / completed |
 |---|---|---:|---|---|
 | NCFE Level 2 Certificate in Understanding Coding | NCFE | 2 | Completed | 6 August 2025 |
 | NCFE Level 2 Certificate in the Principles of Cyber Security | NCFE | 2 | Completed | 29 May 2025 |
-| Certificate in Cyber Security Practices | Think Employment | 3 | In progress | — |
+| Certificate in Cyber Security Practices | Think Employment | 3 | Completed | 31 August 2026 (estimated) |
 
 - **TryHackMe evidence:** 32 completed rooms and 8 earned badges
 <!-- PROFILE-SNAPSHOT:END -->
@@ -358,7 +359,7 @@ These files relate to completed rooms, but the write-ups themselves are still wo
 
 I am currently:
 
-- progressing the Level 3 Certificate in Cyber Security Practices;
+- applying knowledge from my Level 3 Cyber Security Practices course;
 - strengthening networking and Linux fundamentals;
 - developing web security knowledge through hands-on labs;
 - expanding practical experience across security training platforms;

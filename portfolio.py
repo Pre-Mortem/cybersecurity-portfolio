@@ -318,6 +318,8 @@ QUALIFICATION_FIELDS = {
     "level",
     "status",
     "awarded",
+    "completion_date",
+    "completion_date_estimated",
     "completion_year",
 }
 PROJECT_FIELDS = {
@@ -370,12 +372,18 @@ def validate_profile_data(profile: dict) -> list[str]:
                     errors.append(f"{prefix}.{field} is required")
             if item.get("status") not in {"completed", "in_progress"}:
                 errors.append(f"{prefix}.status is invalid")
-            awarded = item.get("awarded")
-            if awarded is not None:
-                try:
-                    dt.date.fromisoformat(str(awarded))
-                except (TypeError, ValueError):
-                    errors.append(f"{prefix}.awarded must be an ISO date")
+            for date_field in ("awarded", "completion_date"):
+                value = item.get(date_field)
+                if value is not None:
+                    try:
+                        dt.date.fromisoformat(str(value))
+                    except (TypeError, ValueError):
+                        errors.append(f"{prefix}.{date_field} must be an ISO date")
+            estimated = item.get("completion_date_estimated")
+            if estimated is not None and not isinstance(estimated, bool):
+                errors.append(f"{prefix}.completion_date_estimated must be a boolean")
+            if estimated is True and not item.get("completion_date"):
+                errors.append(f"{prefix}.completion_date_estimated requires completion_date")
             completion_year = item.get("completion_year")
             if completion_year is not None and (
                 not isinstance(completion_year, int)
@@ -445,18 +453,23 @@ def build_qualifications_table(profile: dict) -> str:
             "completed": "Completed",
             "in_progress": "In progress",
         }.get(item.get("status"), "—")
-        awarded = (
-            format_public_date(item.get("awarded"))
-            if item.get("status") == "completed"
-            else "—"
-        )
+        date_label = "—"
+        if item.get("status") == "completed":
+            date_label = format_public_date(item.get("awarded"))
+            if date_label == "—" and item.get("completion_date"):
+                date_label = format_public_date(item.get("completion_date"))
+                if (
+                    date_label != "—"
+                    and item.get("completion_date_estimated") is True
+                ):
+                    date_label += " (estimated)"
         rows.append(
-            f"| {title} | {provider} | {level} | {status} | {awarded} |"
+            f"| {title} | {provider} | {level} | {status} | {date_label} |"
         )
     if not rows:
         rows.append("| No qualifications recorded | — | — | — | — |")
     return (
-        "| Qualification | Awarding body / provider | Level | Status | Awarded |\n"
+        "| Qualification | Awarding body / provider | Level | Status | Awarded / completed |\n"
         "|---|---|---:|---|---|\n"
         + "\n".join(rows)
     )
@@ -482,23 +495,28 @@ def build_qualification_summary(profile: dict) -> str:
         and item.get("awarding_body_or_provider") == "NCFE"
         and str(item.get("level")) == "2"
     ]
-    current_level_three = next(
+    level_three = next(
         (
             item
             for item in qualifications
-            if item.get("status") == "in_progress"
+            if item.get("status") in {"completed", "in_progress"}
             and str(item.get("level")) == "3"
         ),
         None,
     )
-    if len(completed_ncfe_level_two) == 2 and current_level_three:
+    if len(completed_ncfe_level_two) == 2 and level_three:
         provider = safe_public_text(
-            current_level_three.get("awarding_body_or_provider"),
+            level_three.get("awarding_body_or_provider"),
             "the current provider",
+        )
+        progress = (
+            "completed"
+            if level_three.get("status") == "completed"
+            else "currently completing"
         )
         return (
             "Two completed NCFE Level 2 qualifications in cyber security "
-            "principles and coding; currently completing a Level 3 Certificate "
+            f"principles and coding; {progress} a Level 3 Certificate "
             f"in Cyber Security Practices with {provider}."
         )
     completed = sum(

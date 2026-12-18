@@ -92,8 +92,11 @@ Stores safe public CV records alongside top-level TryHackMe profile state.
 content. It is deliberately separate from `username` and `profile_url`, which
 retain the identifiers required by external services.
 
-Qualification `status` is `completed` or `in_progress`; `awarded` and
-`completion_year` are optional. Learner, certificate, centre, validation and
+Qualification `status` is `completed` or `in_progress`; `awarded`,
+`completion_date`, and `completion_year` are optional. `completion_date` records
+the course end date separately from the certificate award date. Set the optional
+boolean `completion_date_estimated` to `true` when that date is estimated.
+Learner, certificate, centre, validation and
 serial numbers, signatures, QR/Data Matrix data and certificate images are not
 schema fields. Unknown fields fail validation.
 

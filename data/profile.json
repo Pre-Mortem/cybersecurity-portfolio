@@ -27,7 +27,10 @@
       "title": "Certificate in Cyber Security Practices",
       "awarding_body_or_provider": "Think Employment",
       "level": "3",
-      "status": "in_progress"
+      "status": "completed",
+      "completion_date": "2026-08-31",
+      "completion_date_estimated": true,
+      "completion_year": 2026
     }
   ],
   "projects": [

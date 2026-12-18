@@ -110,7 +110,7 @@ class TestPublicProfileRenderer(unittest.TestCase):
     def test_all_qualifications_render_as_a_safe_markdown_table(self):
         rendered = portfolio.build_qualifications_table(self.profile)
         self.assertIn(
-            "| Qualification | Awarding body / provider | Level | Status | Awarded |",
+            "| Qualification | Awarding body / provider | Level | Status | Awarded / completed |",
             rendered,
         )
         self.assertEqual(
@@ -132,12 +132,31 @@ class TestPublicProfileRenderer(unittest.TestCase):
         )
         self.assertIn("6 August 2025", rendered)
         self.assertIn("29 May 2025", rendered)
-        self.assertEqual(rendered.count("| Completed |"), 2)
+        self.assertEqual(rendered.count("| Completed |"), 3)
         self.assertIn(
             "| Certificate in Cyber Security Practices | Think Employment "
-            "| 3 | In progress | — |",
+            "| 3 | Completed | 31 August 2026 (estimated) |",
             rendered,
         )
+
+    def test_course_completion_date_is_distinct_from_award_date(self):
+        item = self.profile["qualifications"][2]
+        self.assertNotIn("awarded", item)
+        self.assertEqual(item["completion_date"], "2026-08-31")
+        self.assertIn(
+            "completed a Level 3 Certificate",
+            portfolio.build_qualification_summary(self.profile),
+        )
+        item["completion_date_estimated"] = False
+        self.assertIn(
+            "| 3 | Completed | 31 August 2026 |",
+            portfolio.build_qualifications_table(self.profile),
+        )
+        item["completion_date"] = "invalid"
+        self.assertTrue(any(
+            "completion_date must be an ISO date" in error
+            for error in portfolio.validate_profile_data(self.profile)
+        ))
 
     def test_professional_name_is_separate_from_external_identifiers(self):
         self.assertEqual(
